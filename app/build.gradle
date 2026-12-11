@@ -1,29 +1,46 @@
-plugins { 
+plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android' 
+    id 'org.jetbrains.kotlin.android'
 }
 
 android {
+    namespace 'com.dgrani.cctvstb'
     compileSdk 33
-    namespace 'net.alfjaya.cctvmonitor'
+
     defaultConfig {
-        applicationId "net.alfjaya.cctvmonitor"
+        applicationId "com.dgrani.cctvstb"
         minSdk 21
         targetSdk 28
-        versionCode 7
-        versionName "1.0-android6-stb"
+        versionCode 8
+        versionName "1.0"
+        multiDexEnabled true
     }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
     }
-    kotlinOptions { jvmTarget = '1.8' }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
 }
 
 dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.core:core-ktx:1.10.1'
-    implementation 'androidx.webkit:webkit:1.6.1'
-    implementation 'com.google.android.exoplayer:exoplayer:2.18.7'
     implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.webkit:webkit:1.9.0'
+    implementation 'com.google.android.exoplayer:exoplayer:2.18.7'
+    implementation 'androidx.multidex:multidex:2.0.1'
 }
