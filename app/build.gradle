@@ -9,8 +9,8 @@ android {
     defaultConfig {
         applicationId "net.alfjaya.cctvmonitor"
         minSdk 21
-        targetSdk 33
-        versionCode 6
+        targetSdk 28
+        versionCode 7
         versionName "1.0-android6-stb"
     }
     compileOptions {
